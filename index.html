@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srishti Enterprises | Trendy Fashion Earrings</title>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 7rem 2rem 4rem;
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 25%, rgba(255,200,150,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 65%, rgba(255,180,120,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 45% 40% at 65% 5%, rgba(255,220,180,0.10) 0%, transparent 48%),
+    #ffffff;
+}
+
+.hero-headline {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3.5rem, 7vw, 8rem);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05em;
+  margin-bottom: 0;
+  margin-top: 50px;
+}
+
+.headline-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.muted { color: #b5b0aa; }
+
+.hero-sub {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.trusted {
+  font-size: 0.7rem;
+  color: #bbb;
+}
+
+.features {
+  padding: 8rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  background: var(--surface);
+  padding: 2.5rem;
+  transition: background 0.3s;
+}
+.feature-card:hover { background: #f0ede8; }
+
+.feature-num {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.feature-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.feature-desc {
+  font-size: 0.75rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.imagee {
+  background: url("https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1200&q=80");
+  background-size: cover;
+  background-position: center;
+  width: 140px;
+  height: 70px;
+  border-radius: 30px;
+  border: 3px solid #111;
+}
+
+.cta-strip {
+  padding: 6rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.cta-strip .display {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .features { padding: 5rem 1.5rem; }
+  .features-grid { grid-template-columns: 1fr; gap: 2px; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .btn { width: 100%; justify-content: center; }
+  .cta-strip { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Srishti Enterprises</a>
+  <div class="nav-links">
+    <a href="lookbook.html">Shop Earrings</a>
+    <a href="onboarding.html" class="nav-cta">DM to Order</a>
+  </div>
+</nav>
+
+<section class="hero section">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Trendy Fashion Earrings · Affordable · Ships Fast
+  </div>
+
+  <h1 class="hero-headline">
+    <div class="headline-row">
+      <span class="pill word">
+        <span class="pill-icon"></span>
+        We
+      </span>
+      <span class="word">Turn</span>
+    </div>
+    <div class="headline-row">
+      <span class="word muted">any outfit</span>
+      <span class="word">into</span>
+      <span class="imagee word"></span>
+      <span class="word">a whole look.</span>
+    </div>
+  </h1>
+
+  <p class="hero-sub">
+    Trendy fashion earrings that don't cost a fortune. From everyday studs to bold statement pieces — Srishti Enterprises has a pair for every mood, outfit, and occasion.
+  </p>
+
+  <div class="hero-actions">
+    <a href="lookbook.html" class="btn btn-dark">
+      Shop Earrings
+      <span class="btn-divider"></span>
+      <div class="avatar-stack">
+        <div class="avatar av1">A</div>
+        <div class="avatar av2">B</div>
+        <div class="avatar av3">C</div>
+        <div class="avatar av4">D</div>
+      </div>
+    </a>
+    <a href="onboarding.html" class="btn btn-outline">DM to Order</a>
+  </div>
+
+  <p class="trusted" style="margin-top:1.5rem;">Fashion Earrings &nbsp;·&nbsp; Always Trending &nbsp;·&nbsp; Affordable Prices &nbsp;·&nbsp; Order via WhatsApp</p>
+</section>
+
+<hr class="divider"/>
+
+<section class="features section">
+  <div class="reveal">
+    <p class="section-label">Why Srishti Enterprises</p>
+    <h2 class="display" style="font-size: clamp(2rem, 4vw, 3.5rem); max-width: 540px;">
+      Earrings for every<br/><em>mood, outfit, and occasion</em>
+    </h2>
+  </div>
+
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-num">01</div>
+      <div class="feature-title">Always On Trend</div>
+      <div class="feature-desc">From viral drop earrings to classic hoops and everything in between — our collection is always updated with what's trending right now, so you never miss a look.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">02</div>
+      <div class="feature-title">Prices You'll Love</div>
+      <div class="feature-desc">Great style shouldn't break the bank. Srishti Enterprises offers fashion-forward earrings at prices that let you stock up, mix and match, and try something new every week.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">03</div>
+      <div class="feature-title">Something for Every Vibe</div>
+      <div class="feature-desc">Minimal everyday studs, bold statement chandeliers, fun quirky drops, elegant hoops — whatever your vibe today, we have a pair that fits.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">04</div>
+      <div class="feature-title">Easy WhatsApp Ordering</div>
+      <div class="feature-desc">No complicated checkouts. Just DM us the style you want and we'll sort the rest — payment, packing, and shipping, all handled over WhatsApp.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">05</div>
+      <div class="feature-title">Great for Gifting</div>
+      <div class="feature-desc">Earrings make the easiest, most loved gifts. Pick a pair for a birthday, bestie, or just because — affordable enough to grab more than one.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">06</div>
+      <div class="feature-title">Ships Fast</div>
+      <div class="feature-desc">Order today, wear it this week. We pack and ship quickly so you get your earrings in time for whatever you've got planned — no long waits.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip section reveal">
+  <h2 class="display">Your next favourite pair is one DM away.</h2>
+  <a href="lookbook.html" class="btn btn-dark">Shop Earrings →</a>
+</section>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script>
+gsap.from('.badge', {
+  opacity: 0, y: 20, filter: 'blur(8px)',
+  duration: 1.5, delay: 2.5, ease: 'power2.out'
+})
+gsap.from('.word', {
+  opacity: 0, y: 20, filter: 'blur(10px)',
+  duration: 1.5, stagger: 0.2, delay: 0.5, ease: 'expo.out'
+})
+gsap.from('.hero-sub', {
+  opacity: 0, y: -15, filter: 'blur(8px)',
+  duration: 0.7, delay: 2, ease: 'power2.out'
+})
+gsap.from('.hero-actions', {
+  opacity: 0, y: -35, filter: 'blur(6px)',
+  duration: 1.5, delay: 2.5, ease: 'power2.out'
+})
+gsap.from('.nav', {
+  opacity: 0, y: -35, filter: 'blur(6px)',
+  duration: 1.5, delay: 2.5, ease: 'power2.out'
+})
+gsap.from('.trusted', {
+  opacity: 0, duration: 1, delay: 3
+})
+</script>
+</body>
+</html>

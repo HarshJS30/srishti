@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srishti Enterprises — Order Now</title>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.onboarding-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  z-index: 1;
+}
+.onboarding-left {
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 30%, rgba(255,200,150,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,180,120,0.10) 0%, transparent 55%),
+    #ffffff;
+  padding: 8rem 4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.onboarding-left .display {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+.onboarding-left p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 340px;
+  margin-bottom: 3rem;
+}
+.promise-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.promise-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.promise-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.55rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.onboarding-right {
+  padding: 8rem 4rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.onboarding-right-inner { max-width: 480px; width: 100%; }
+.progress-bar { display: flex; gap: 5px; margin-bottom: 2.5rem; }
+.progress-seg {
+  height: 2px; flex: 1;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.35s;
+}
+.progress-seg.done { background: var(--text); }
+.form-step { display: none; }
+.form-step.active { display: block; animation: fadeSlide 0.4s ease forwards; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.step-heading {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.8rem; font-weight: 400;
+  margin-bottom: 0.4rem; line-height: 1.2;
+}
+.step-heading em { font-style: italic; color: var(--muted); }
+.step-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6; }
+.form-group { margin-bottom: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 0.7rem 0.9rem; border-radius: 8px; cursor: pointer;
+  font-size: 0.75rem; color: #666; transition: all 0.2s; user-select: none;
+}
+.check-item:hover { border-color: var(--text); background: white; }
+.check-item input { accent-color: var(--text); width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; }
+.form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; }
+.step-counter { font-size: 0.62rem; color: #ccc; letter-spacing: 0.08em; }
+.btn-step-next, .btn-step-submit {
+  background: #0f0f0f; color: white; border: none;
+  padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em;
+  cursor: pointer; border-radius: 999px; transition: all 0.22s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.btn-step-next:hover, .btn-step-submit:hover {
+  background: #333; transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.btn-step-back {
+  background: none; border: none; color: var(--muted);
+  font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
+  cursor: pointer; transition: color 0.2s; padding: 0;
+}
+.btn-step-back:hover { color: var(--text); }
+.success-screen { display: none; text-align: center; padding: 3rem 0; }
+.success-screen.show { display: block; animation: fadeSlide 0.5s forwards; }
+.success-icon {
+  width: 56px; height: 56px; background: var(--text); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem; font-size: 1.4rem; color: white;
+}
+.success-screen h3 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2rem; font-weight: 400; margin-bottom: 0.75rem;
+}
+.success-screen p { font-size: 0.78rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+@media (max-width: 900px) {
+  .onboarding-wrap { grid-template-columns: 1fr; }
+  .onboarding-left { position: relative; height: auto; padding: 7rem 2rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
+  .onboarding-right { padding: 3rem 2rem 5rem; }
+  .onboarding-right-inner { max-width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Srishti Enterprises</a>
+  <div class="nav-links">
+    <a href="lookbook.html">Shop Earrings</a>
+    <a href="onboarding.html" class="nav-cta">DM to Order</a>
+  </div>
+</nav>
+
+<div class="onboarding-wrap section" id="onboarding-form">
+  <div class="onboarding-left">
+    <div>
+      <p class="section-label">Place Your Order</p>
+      <h2 class="display">Your next favourite<br/><em>pair is right here</em></h2>
+      <p>Tell us what you're looking for — style, occasion, budget — and we'll get your order sorted over WhatsApp. Fast, easy, no fuss.</p>
+    </div>
+    <ul class="promise-list">
+      <li class="promise-item"><span class="promise-check">✓</span>Trendy styles updated regularly — always fresh</li>
+      <li class="promise-item"><span class="promise-check">✓</span>Affordable prices — great style for less</li>
+      <li class="promise-item"><span class="promise-check">✓</span>Studs, hoops, drops, jhumkas, statement pieces</li>
+      <li class="promise-item"><span class="promise-check">✓</span>Fast response on WhatsApp — we don't keep you waiting</li>
+      <li class="promise-item"><span class="promise-check">✓</span>Perfect for gifting — earring sets available</li>
+    </ul>
+  </div>
+
+  <div class="onboarding-right">
+    <div class="onboarding-right-inner">
+      <div id="form-wrap">
+        <div class="progress-bar">
+          <div class="progress-seg done" id="seg1"></div>
+          <div class="progress-seg" id="seg2"></div>
+          <div class="progress-seg" id="seg3"></div>
+        </div>
+
+        <div class="form-step active" id="step-1">
+          <h3 class="step-heading">Your details</h3>
+          <p class="step-sub">Quick intro so we can sort your order on WhatsApp.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" placeholder="Pooja"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" placeholder="Verma"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number</label>
+            <input class="form-input" type="tel" placeholder="+91 98765 43210"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instagram Handle (optional)</label>
+            <input class="form-input" type="text" placeholder="@yourhandle — if you'd prefer to DM there"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery City</label>
+            <input class="form-input" type="text" placeholder="Your city"/>
+          </div>
+          <div class="form-nav">
+            <span class="step-counter">Step 1 of 3</span>
+            <button class="btn-step-next" onclick="go(1,2)">Continue →</button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step-2">
+          <h3 class="step-heading">Your order</h3>
+          <p class="step-sub">What kind of earrings are you after?</p>
+          <div class="form-group">
+            <label class="form-label">Style I'm looking for</label>
+            <div class="checkbox-grid">
+              <label class="check-item"><input type="checkbox"/> Studs</label>
+              <label class="check-item"><input type="checkbox"/> Hoops</label>
+              <label class="check-item"><input type="checkbox"/> Drops & Dangles</label>
+              <label class="check-item"><input type="checkbox"/> Jhumkas</label>
+              <label class="check-item"><input type="checkbox"/> Statement Pair</label>
+              <label class="check-item"><input type="checkbox"/> Gift Set</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select class="form-select">
+              <option value="">Select a range</option>
+              <option>Under ₹100</option>
+              <option>₹100 — ₹250</option>
+              <option>₹250 — ₹500</option>
+              <option>₹500+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Buying for</label>
+            <select class="form-select">
+              <option value="">Select one</option>
+              <option>Myself — everyday wear</option>
+              <option>Myself — for an occasion</option>
+              <option>As a gift</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="form-nav">
+            <button class="btn-step-back" onclick="go(2,1)">← Back</button>
+            <span class="step-counter">Step 2 of 3</span>
+            <button class="btn-step-next" onclick="go(2,3)">Continue →</button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step-3">
+          <h3 class="step-heading">Almost <em>done</em></h3>
+          <p class="step-sub">A little more and we're good to go.</p>
+          <div class="form-group">
+            <label class="form-label">Tell us what you want</label>
+            <textarea class="form-textarea" placeholder="e.g. Gold hoops in medium size, a pack of everyday studs, jhumkas for a wedding, or something bold for a party look..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Occasion (if any)</label>
+            <input class="form-input" type="text" placeholder="e.g. Wedding, birthday, college, daily wear, gifting"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">When do you need it?</label>
+            <input class="form-input" type="text" placeholder="e.g. This weekend, no rush, ASAP"/>
+          </div>
+          <div class="form-nav">
+            <button class="btn-step-back" onclick="go(3,2)">← Back</button>
+            <span class="step-counter">Step 3 of 3</span>
+            <button class="btn-step-submit" onclick="submitForm()">Place Order →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-screen" id="success">
+        <div class="success-icon">✓</div>
+        <h3>Order received! 💛</h3>
+        <p>We'll be in touch on WhatsApp shortly to confirm your earrings and sort delivery.<br/>Thank you for shopping with Srishti Enterprises 🤍</p>
+        <a href="lookbook.html" class="btn btn-outline" style="margin: 0 auto;">← Back to Shop</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

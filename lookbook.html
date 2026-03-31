@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srishti Enterprises — Shop Earrings</title>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+.lookbook-hero {
+  padding: 10rem 3rem 5rem; position: relative; z-index: 1;
+  background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(255,200,150,0.15) 0%, transparent 55%), #ffffff;
+}
+.lookbook-hero-inner { max-width: 700px; }
+.lookbook-hero .display { font-size: clamp(3rem, 7vw, 6rem); margin-top: 1rem; margin-bottom: 1.5rem; }
+.lookbook-hero p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 420px; }
+.filter-bar {
+  position: sticky; top: 64px; z-index: 50;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 3rem; display: flex; gap: 0.5rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0; background: none; border: 1px solid var(--border);
+  color: var(--muted); padding: 0.45rem 1.1rem; border-radius: 999px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.72rem;
+  letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--text); color: white; border-color: var(--text); }
+.products { padding: 4rem 3rem 8rem; position: relative; z-index: 1; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 380px 380px 380px;
+  gap: 12px;
+}
+.product-card:nth-child(1) { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+.product-card:nth-child(2) { grid-column: 8 / span 5; grid-row: 1; }
+.product-card:nth-child(3) { grid-column: 8 / span 5; grid-row: 2; }
+.product-card:nth-child(4) { grid-column: 1 / span 4; grid-row: 3; }
+.product-card:nth-child(5) { grid-column: 5 / span 4; grid-row: 3; }
+.product-card:nth-child(6) { grid-column: 9 / span 4; grid-row: 3; }
+
+.product-card {
+  background: white; cursor: pointer; overflow: hidden;
+  border-radius: 20px; transition: transform 0.3s, box-shadow 0.3s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0,0,0,0.1); }
+.product-card:hover .product-img-inner { transform: scale(1.04); }
+.product-img { flex: 1; overflow: hidden; position: relative; min-height: 180px; }
+.product-img-inner { width: 100%; height: 100%; min-height: 180px; transition: transform 0.5s ease; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+
+.img-1 { background: linear-gradient(135deg, #fde8d8 0%, #f9c4a0 100%); }
+.img-2 { background: linear-gradient(135deg, #fde8f0 0%, #f9b8d0 100%); }
+.img-3 { background: linear-gradient(135deg, #fef8e2 0%, #fce89a 100%); }
+.img-4 { background: linear-gradient(135deg, #e8f4fd 0%, #b8dff7 100%); }
+.img-5 { background: linear-gradient(135deg, #f3eefe 0%, #d4b8f9 100%); }
+.img-6 { background: linear-gradient(135deg, #eef6ee 0%, #b8ddb8 100%); }
+
+.product-badge-new {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--text); color: white;
+  font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem; border-radius: 999px;
+}
+.product-info { padding: 1.25rem 1.5rem 1.5rem; background: white; flex-shrink: 0; }
+.product-category { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+.product-name { font-family: 'Instrument Serif', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.3rem; line-height: 1.3; }
+.product-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.85rem; }
+.product-footer { display: flex; justify-content: space-between; align-items: center; }
+.product-price { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+.product-price .original { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; margin-left: 0.4rem; font-weight: 400; }
+.btn-order {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  padding: 0.5rem 1rem; border-radius: 999px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem; cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+}
+.btn-order:hover { background: var(--text); color: white; border-color: var(--text); }
+
+.lookbook-cta { padding: 5rem 3rem; text-align: center; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+.lookbook-cta .display { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0.75rem; }
+.lookbook-cta p { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; gap: 12px; }
+  .product-card:nth-child(n) { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .product-card:nth-child(1) { grid-column: span 2 !important; }
+  .product-img { min-height: 220px; }
+  .product-img-inner { min-height: 220px; }
+}
+@media (max-width: 600px) {
+  .lookbook-hero { padding: 8rem 1.5rem 3rem; }
+  .filter-bar { padding: 0.9rem 1.5rem; }
+  .products { padding: 2rem 1.5rem 5rem; }
+  .products-grid { grid-template-columns: 1fr !important; gap: 12px; }
+  .product-card:nth-child(n) { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .product-img { min-height: 260px; }
+  .product-img-inner { min-height: 260px; }
+  .lookbook-cta { padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Srishti Enterprises</a>
+  <div class="nav-links">
+    <a href="lookbook.html">Shop Earrings</a>
+    <a href="onboarding.html" class="nav-cta">DM to Order</a>
+  </div>
+</nav>
+
+<section class="lookbook-hero section">
+  <div class="lookbook-hero-inner fade-1">
+    <p class="section-label">The Collection</p>
+    <h1 class="display fade-2">Every pair,<br/><em>made to be noticed</em></h1>
+    <p class="fade-3">Trendy fashion earrings at prices you'll love. DM us any piece to order — we respond fast.</p>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+  <button class="filter-btn" onclick="filterProducts('new', this)">New Arrivals</button>
+  <button class="filter-btn" onclick="filterProducts('bestseller', this)">Bestsellers</button>
+  <button class="filter-btn" onclick="filterProducts('studs', this)">Studs</button>
+  <button class="filter-btn" onclick="filterProducts('hoops', this)">Hoops</button>
+  <button class="filter-btn" onclick="filterProducts('drops', this)">Drops & Dangles</button>
+  <button class="filter-btn" onclick="filterProducts('statement', this)">Statement</button>
+</div>
+
+<section class="products section">
+  <div class="products-grid">
+
+    <div class="product-card reveal" data-tag="new bestseller statement">
+      <div class="product-img">
+        <div class="product-img-inner img-1" style="background:url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80') center/cover"></div>
+        <span class="product-badge-new">Trending</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Featured · Statement</div>
+        <div class="product-name">Bold Drop Earrings</div>
+        <div class="product-desc">Our most-ordered pair. A bold statement drop that turns any basic outfit into a full look — available in gold, silver, and oxidised finishes.</div>
+        <div class="product-footer">
+          <div class="product-price">₹149 <span class="original">₹249</span></div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-tag="bestseller studs">
+      <div class="product-img">
+        <div class="product-img-inner img-2" style="background:url('https://images.unsplash.com/photo-1602928321679-560bb453f190?w=600&q=80') center/cover"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Studs · Everyday</div>
+        <div class="product-name">Everyday Stud Pack</div>
+        <div class="product-desc">A set of minimal studs in mixed shapes — perfect for daily wear, office looks, or just keeping it clean. Your everyday earring sorted.</div>
+        <div class="product-footer">
+          <div class="product-price">From ₹49</div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-tag="new hoops">
+      <div class="product-img">
+        <div class="product-img-inner img-3"></div>
+        <span class="product-badge-new">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">New Arrival · Hoops</div>
+        <div class="product-name">Chunky Gold Hoops</div>
+        <div class="product-desc">The hoop style that never goes out of fashion — slightly chunky, always flattering. Available in small, medium, and oversized. Pick your statement.</div>
+        <div class="product-footer">
+          <div class="product-price">₹99 <span class="original">₹179</span></div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-tag="drops bestseller">
+      <div class="product-img">
+        <div class="product-img-inner img-4" style="background:url('https://images.unsplash.com/photo-1561828995-aa79a2db86dd?w=600&q=80') center/cover"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Drops & Dangles</div>
+        <div class="product-name">Tassel Dangle Earrings</div>
+        <div class="product-desc">Fun, flowy tassel dangles in bold colours — the kind that move when you do. Great for parties, weddings, or whenever you want to stand out.</div>
+        <div class="product-footer">
+          <div class="product-price">From ₹79</div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-tag="statement new">
+      <div class="product-img">
+        <div class="product-img-inner img-5" style="background:url('https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=600&q=80') center/cover"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Statement · Festive</div>
+        <div class="product-name">Oxidised Jhumka Set</div>
+        <div class="product-desc">Traditional jhumkas with a modern oxidised finish — perfect for ethnic wear, festive occasions, and anyone who loves a classic done fresh.</div>
+        <div class="product-footer">
+          <div class="product-price">₹129 <span class="original">₹199</span></div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-tag="studs hoops bestseller">
+      <div class="product-img">
+        <div class="product-img-inner img-6" style="background:url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80') center/cover"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Gifting · Mix</div>
+        <div class="product-name">Earring Gift Box — 5 Pairs</div>
+        <div class="product-desc">Five trending pairs in a gift-ready box — hoops, studs, drops, and more. The easiest, most loved gift for any girl. Birthday sorted.</div>
+        <div class="product-footer">
+          <div class="product-price">₹349 <span class="original">₹499</span></div>
+          <button class="btn-order" onclick="window.location.href='onboarding.html'">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="lookbook-cta section reveal">
+  <h2 class="display">Don't see your style? Just ask.</h2>
+  <p>DM us on WhatsApp or Instagram — we have more styles than what's listed here and we respond fast.</p>
+  <a href="onboarding.html" class="btn btn-dark">DM to Order →</a>
+</section>
+
+<script src="script.js"></script>
+<script>
+function filterProducts(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    if (tag === 'all') {
+      card.style.display = '';
+    } else {
+      const tags = card.getAttribute('data-tag') || '';
+      card.style.display = tags.includes(tag) ? '' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
